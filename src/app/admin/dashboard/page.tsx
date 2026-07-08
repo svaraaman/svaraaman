@@ -11,11 +11,11 @@ export default async function DashboardPage() {
   return (
     <main className="p-10">
       <h1 className="text-3xl font-bold">
-        Admin Dashboard
+         Dashboard Konselor
       </h1>
 
       <p className="mt-4">
-        Welcome, {session.user?.name}
+        Welcome Konselor, {session.user?.name}
       </p>
     </main>
   );
