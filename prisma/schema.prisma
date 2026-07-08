@@ -14,6 +14,23 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum ReportCategory {
+  CYBERBULLYING
+  SEXUAL_HARASSMENT
+  OTHER
+}
+
+enum Platform {
+  INSTAGRAM
+  WHATSAPP
+  TELEGRAM
+  TIKTOK
+  FACEBOOK
+  X
+  DISCORD
+  OTHER
+}
+
 enum Urgency {
   LOW
   MEDIUM
@@ -39,6 +56,21 @@ enum Sender {
   ADMIN
 }
 
+enum ActivityActor {
+  SYSTEM
+  ADMIN
+  USER
+}
+
+enum ActivityType {
+  REPORT_CREATED
+  STATUS_CHANGED
+  IDENTITY_REQUESTED
+  IDENTITY_APPROVED
+  IDENTITY_REJECTED
+  CHAT_MESSAGE
+  EVIDENCE_UPLOADED
+}
 
 model Admin {
   id           String   @id @default(cuid())
@@ -51,10 +83,11 @@ model Admin {
 }
 
 model Report {
-  id String @id @default(cuid())
-  reportCode String @unique
-  reporterToken String @unique
+  id Int @id @default(autoincrement())
+  reportCode String? @unique
+
   pseudonym String
+  authCodeHash String
 
   category ReportCategory
   platform Platform
@@ -62,33 +95,27 @@ model Report {
   description String
   aiRedacted String?
   aiSummary String?
+  activities ReportActivity[]
 
   urgency Urgency @default(MEDIUM)
   status ReportStatus @default(PENDING)
   revealStatus RevealStatus @default(NONE)
-
-  identityName  String?
+  identityName String?
   identityEmail String?
   identityPhone String?
 
   evidences Evidence[]
-
   messages Message[]
-
   revealRequest RevealRequest?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
-  @@index([status])
-  @@index([urgency])
-  @@index([reportCode])
 }
 
 model Evidence {
   id String @id @default(cuid())
 
-  reportId String
+  reportId Int
   report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
 
   fileUrl String
@@ -105,7 +132,7 @@ model Evidence {
 model Message {
   id String @id @default(cuid())
 
-  reportId String
+  reportId Int
   report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
 
   sender Sender
@@ -120,7 +147,7 @@ model Message {
 model RevealRequest {
   id String @id @default(cuid())
 
-  reportId String @unique
+  reportId Int @unique
   report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
 
   status RevealStatus @default(PENDING)
@@ -130,19 +157,21 @@ model RevealRequest {
   respondedAt DateTime?
 }
 
-enum ReportCategory {
-  CYBERBULLYING
-  SEXUAL_HARASSMENT
-  OTHER
-}
+model ReportActivity {
 
-enum Platform {
-  INSTAGRAM
-  WHATSAPP
-  TELEGRAM
-  TIKTOK
-  FACEBOOK
-  X
-  DISCORD
-  OTHER
+  id String @id @default(cuid())
+
+  reportId Int
+
+  report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  actor ActivityActor
+
+  type ActivityType
+
+  title String
+
+  description String?
+
+  createdAt DateTime @default(now())
 }

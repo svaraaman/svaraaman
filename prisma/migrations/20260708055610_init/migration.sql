@@ -30,10 +30,10 @@ CREATE TABLE "Admin" (
 
 -- CreateTable
 CREATE TABLE "Report" (
-    "id" TEXT NOT NULL,
-    "reportCode" TEXT NOT NULL,
-    "reporterToken" TEXT NOT NULL,
+    "id" SERIAL NOT NULL,
+    "reportCode" TEXT,
     "pseudonym" TEXT NOT NULL,
+    "authCodeHash" TEXT NOT NULL,
     "category" "ReportCategory" NOT NULL,
     "platform" "Platform" NOT NULL,
     "description" TEXT NOT NULL,
@@ -54,7 +54,7 @@ CREATE TABLE "Report" (
 -- CreateTable
 CREATE TABLE "Evidence" (
     "id" TEXT NOT NULL,
-    "reportId" TEXT NOT NULL,
+    "reportId" INTEGER NOT NULL,
     "fileUrl" TEXT NOT NULL,
     "mimeType" TEXT NOT NULL,
     "fileHash" TEXT,
@@ -66,7 +66,7 @@ CREATE TABLE "Evidence" (
 -- CreateTable
 CREATE TABLE "Message" (
     "id" TEXT NOT NULL,
-    "reportId" TEXT NOT NULL,
+    "reportId" INTEGER NOT NULL,
     "sender" "Sender" NOT NULL,
     "message" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -77,7 +77,7 @@ CREATE TABLE "Message" (
 -- CreateTable
 CREATE TABLE "RevealRequest" (
     "id" TEXT NOT NULL,
-    "reportId" TEXT NOT NULL,
+    "reportId" INTEGER NOT NULL,
     "status" "RevealStatus" NOT NULL DEFAULT 'PENDING',
     "requestedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "respondedAt" TIMESTAMP(3),
@@ -90,18 +90,6 @@ CREATE UNIQUE INDEX "Admin_email_key" ON "Admin"("email");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Report_reportCode_key" ON "Report"("reportCode");
-
--- CreateIndex
-CREATE UNIQUE INDEX "Report_reporterToken_key" ON "Report"("reporterToken");
-
--- CreateIndex
-CREATE INDEX "Report_status_idx" ON "Report"("status");
-
--- CreateIndex
-CREATE INDEX "Report_urgency_idx" ON "Report"("urgency");
-
--- CreateIndex
-CREATE INDEX "Report_reportCode_idx" ON "Report"("reportCode");
 
 -- CreateIndex
 CREATE INDEX "Evidence_reportId_idx" ON "Evidence"("reportId");
