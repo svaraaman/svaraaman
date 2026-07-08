@@ -13,16 +13,9 @@ export function PublicNavbar() {
         <Logo />
 
         <nav className="hidden items-center gap-8 md:flex">
-          <Link href="/#how-it-works">
-            Cara Kerja
-          </Link>
 
-          <Link href="/#protection">
-            Perlindungan
-          </Link>
-
-          <Link href="/#faq">
-            FAQ
+          <Link href="/report/status">
+            Lihat Laporan
           </Link>
 
           <Link href="/admin/login">

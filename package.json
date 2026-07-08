@@ -9,11 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
-<<<<<<< Updated upstream
     "@google/generative-ai": "^0.24.1",
-=======
     "@base-ui/react": "^1.6.0",
->>>>>>> Stashed changes
     "@hookform/resolvers": "^5.4.0",
     "@prisma/client": "6",
     "bcryptjs": "^3.0.3",

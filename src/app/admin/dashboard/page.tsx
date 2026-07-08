@@ -1,5 +1,7 @@
 import { auth } from "@/auth";
+import PageContainer from "@/components/common/page-container";
 import { redirect } from "next/navigation";
+
 
 export default async function DashboardPage() {
   const session = await auth();
@@ -7,16 +9,14 @@ export default async function DashboardPage() {
   if (!session) {
     redirect("/admin/login");
   }
-
   return (
-    <main className="p-10">
-      <h1 className="text-3xl font-bold">
-         Dashboard Konselor
-      </h1>
-
-      <p className="mt-4">
-        Welcome Konselor, {session.user?.name}
-      </p>
-    </main>
+    <PageContainer
+      title="Dashboard"
+      description="Overview of all anonymous reports."
+    >
+      <div className="rounded-2xl border bg-white p-12 text-center">
+        Dashboard Overview (Coming Next)
+      </div>
+    </PageContainer>
   );
 }

@@ -7,9 +7,13 @@ import {
   hashAuthCode,
 } from ".";
 import { CreateReportInput } from "@/schemas/report.schema";
+import type { AnalysisResult } from "@/lib/ai/types";
 
 
-export async function createReport(data: CreateReportInput) {
+export async function createReport(
+  data: CreateReportInput,
+  analysis: AnalysisResult
+) {
   const pseudonym = generatePseudonym();
 
   const authCode = generateAuthCode();
@@ -23,8 +27,14 @@ export async function createReport(data: CreateReportInput) {
         authCodeHash,
 
         category: data.category,
+
         platform: data.platform,
+
         description: data.description,
+
+        aiRedacted: analysis.redacted_text,
+
+        urgency: analysis.urgency_level,
       },
     });
 

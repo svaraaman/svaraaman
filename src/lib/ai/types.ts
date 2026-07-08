@@ -9,6 +9,7 @@ export interface AnalysisResult {
     urgency_score: number;
     urgency_level: Urgency;
     reason: string;
+    description: string;
 }
 
 export interface AIProvider {

@@ -14,7 +14,11 @@ export async function POST(req: NextRequest) {
     const analysis = await aiService.analyze({
       description,
     });
-    const report = await createReport(validated);
+
+    const report = await createReport(
+      validated,
+      analysis
+    );
 
     return ApiResponse.created(
         report,
